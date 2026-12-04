@@ -9,8 +9,10 @@
   A is tier 1 and the default: the person presses every WRITE control.
 - **Fail-open, but only for the hook's own failures.** No jq, unreadable input, no active run or
   a run older than 12 hours allows the call. A run that is active and readable is enforced.
-- **Guarded labels are matched case-insensitively as substrings of the action summary.** That
-  over-blocks on purpose: "Continue Matter Intake" is denied when "Continue" is guarded.
+- **Guarded labels are matched case-insensitively as whole words or phrases in the action
+  summary.** That still over-blocks on purpose: "Continue Matter Intake" is denied when
+  "Continue" is guarded. It no longer matches inside other words: in the first live run
+  "approved" was denied because "Approve" is a fixed deny word.
 - **Nothing from a run is committed.** Run folders hold screenshots of whatever the app showed,
   under `${ACCEPTANCE_TOOLS_STATE:-${XDG_STATE_HOME:-~/.local/state}/acceptance-tools}`.
 

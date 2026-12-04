@@ -67,7 +67,10 @@ judge() {
   lower="$(tr 'A-Z' 'a-z' <<<"$summary")"
   while IFS= read -r label; do
     [[ -n "$label" ]] || continue
-    if grep -Fqi -- "$(tr 'A-Z' 'a-z' <<<"$label")" <<<"$lower"; then hit="$label"; break; fi
+    # Whole words only: "Approve" matches "presses Approve" but not "approved"; "Continue" still matches
+    # "Continue Matter Intake". Regex characters in a label are escaped first.
+    pattern="$(tr 'A-Z' 'a-z' <<<"$label" | sed 's/[][\.*^$/+?(){}|]/\\&/g')"
+    if grep -Eq -- "(^|[^[:alnum:]_])${pattern}($|[^[:alnum:]_])" <<<"$lower"; then hit="$label"; break; fi
   done < <(jq -r '.guarded[]' "$run" 2>/dev/null)
   [[ -n "$hit" ]] || return
   if [[ "$mode" == B ]] && grep -Eq 'ACCEPTANCE-WRITE-OK:[[:space:]]*[^<[:space:]][^[:cntrl:]]{9,}' <<<"$summary"; then return; fi
