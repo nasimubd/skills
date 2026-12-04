@@ -29,7 +29,10 @@ enforces that while a run is active; this file is not the enforcement.
    passed `click-path-guides lint` is a good start. Tag every step. A control is WRITE when its
    code saves, runs, sends, publishes or deletes, or when you cannot tell. Read the app's code
    for navigation side effects too (an `OnVisible` that removes a record makes the button that
-   goes there a WRITE).
+   goes there a WRITE). A button whose text is a formula (`Switch`, `If`) shows several labels:
+   list every one in `Also guarded:`, not only the default.
+   Find out who each WRITE step notifies (emails, tasks) and pick test data that reaches no real
+   person, or one the person approved.
 2. **Check it** and fix every finding:
 
    ```bash
@@ -51,8 +54,10 @@ enforces that while a run is active; this file is not the enforcement.
    editor's command bar.
 5. **Walk the steps in order**, one at a time:
    - **READ**: take a screenshot or read the page text.
-   - **FILL**: find the control by its label (`find` or `read_page`), then click, type or
-     `form_input`. Every action carries an accurate `action_summary` that names the control.
+   - **FILL**: find the control by its label (`find` or `read_page`, or a screenshot when the
+     app runs in a frame those tools cannot read), then click, type or `form_input`. Every action
+     carries an accurate `action_summary` that names the control. Close a dropdown by choosing
+     an option, never with Escape.
    - **WRITE**: say "Step N is yours: press **<label>**", and wait until the person says it is
      done. Then take a screenshot and compare with its `Expected:`; log it.
    - **CHECK**: read the values (page text, `zoom`, a list or record page on an allowed host),
@@ -93,6 +98,9 @@ enforces that while a run is active; this file is not the enforcement.
 | The hook denies navigation | The host is not in `Allowed hosts:` | Add it to the script only if the person agrees, then restart the run |
 | `a run is already active` | An earlier run was not stopped | `acceptance-tools status`, then `acceptance-tools stop` |
 | Chrome tools missing | Claude in Chrome is not connected | Ask the person to run `/chrome` |
+| `find` returns nothing in a Power Apps canvas | The app runs in a frame the accessibility tree does not reach | Take a screenshot, locate the control by its visible label, and click its coordinates with an accurate summary |
+| A Power Apps picker shows no matches while typing | Typing collapses the classic combo box panel | Open the list with its chevron and choose the name from the list |
+| The preview turned into the editor | Escape (or a click outside the canvas) left Studio's preview | Stop; ask the person to start the preview again. The hook now denies Escape |
 
 ## Post-Execution Reflection
 

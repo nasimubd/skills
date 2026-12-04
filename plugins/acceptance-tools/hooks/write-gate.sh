@@ -7,7 +7,7 @@
 #   - a click, key press, typing or form fill without an action_summary;
 #   - one whose action_summary names a guarded control (the bold labels of the script's WRITE
 #     steps, plus Save, Publish, Delete, Remove, Share, Submit, Send, Settings, Approve);
-#   - pressing Return or Enter;
+#   - pressing Return, Enter or Escape;
 #   - navigating to a host the script does not allow, or back and forward in history;
 #   - running page JavaScript, and uploading files or images.
 # Each item of a browser_batch is judged the same way.
@@ -56,6 +56,7 @@ judge() {
       if [[ "$action" == key ]]; then
         text="$(jq -r '.text // empty' <<<"$item" | tr 'A-Z' 'a-z')"
         if grep -Eq '(^|[ +])(return|enter|kp_enter)($| )' <<<"$text"; then echo "Return or Enter can submit a form; the person presses it"; return; fi
+        if grep -Eq '(^|[ +])(escape|esc)($| )' <<<"$text"; then echo "Escape can leave a preview for its editor (Power Apps Studio does); close a popup by choosing an option, or ask the person"; return; fi
       fi ;;
     form_input) ;;
     *) return ;;
