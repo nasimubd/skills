@@ -13,6 +13,8 @@ Mode: A
   listed host is allowed.
 - `Mode:` `A` (the person presses every WRITE control) or `B` (Claude presses it after the
   person's go). Use A unless the person asks for B.
+- `Also guarded:` optional, comma-separated. Controls no step presses but that must never be
+  pressed during the run, for example a **Back** button whose screen deletes a saved record.
 
 ## Steps
 
@@ -30,7 +32,7 @@ Indented lines after a step (tables of test data, for example) belong to it.
 
 ## Guarded controls
 
-The bold labels in WRITE steps, plus Save, Publish, Delete, Remove, Share, Submit, Send,
+The bold labels in WRITE steps, the `Also guarded:` labels, plus Save, Publish, Delete, Remove, Share, Submit, Send,
 Settings and Approve. During a run the hook denies any click or fill whose action summary
 names one of them. A label used in a WRITE step is guarded everywhere in the run, so a FILL
 step that needs a same-named control must be a WRITE step instead.

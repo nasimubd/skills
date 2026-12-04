@@ -45,6 +45,37 @@ Mode: A
 1. [WRITE] Press **Continue**. Expected: next.
 EOF
 
+expect 0 "Also guarded labels are added" "Approve, Back, Start Over, Continue" <<'EOF'
+Allowed hosts: example.com
+Mode: A
+Also guarded: Back, Start Over
+## Steps
+1. [WRITE] Press **Continue**. Expected: next.
+EOF
+
+expect 3 "FILL names an Also guarded label" "guarded control \*\*Back\*\*" <<'EOF'
+Allowed hosts: example.com
+Mode: A
+Also guarded: Back
+## Steps
+1. [FILL] Press **Back**.
+EOF
+
+expect 0 "bold screens in Expected are not guarded" "Approve, Continue$" <<'EOF'
+Allowed hosts: example.com
+Mode: A
+## Steps
+1. [READ] The screen shows **DETAILS**.
+2. [WRITE] Press **Continue**. Expected: **DETAILS** opens.
+EOF
+
+expect 3 "WRITE with its control only in Expected" "must name the control" <<'EOF'
+Allowed hosts: example.com
+Mode: A
+## Steps
+1. [WRITE] Press the button. Expected: **DETAILS** opens.
+EOF
+
 expect 3 "missing hosts" "missing 'Allowed hosts:'" <<'EOF'
 Mode: A
 ## Steps
