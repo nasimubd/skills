@@ -36,6 +36,7 @@ parse() {
     }
     /^Allowed hosts:/ { sub(/^Allowed hosts:[ \t]*/, ""); hosts = $0; next }
     /^Mode:/ { sub(/^Mode:[ \t]*/, ""); mode = $0; next }
+    /^Also guarded:/ { sub(/^Also guarded:[ \t]*/, ""); also = $0; next }
     /^## / { flush(); insteps = ($0 ~ /^## Steps[ \t]*$/); next }
     /^### / { flush(); next }
     insteps && /^[0-9]+\. / {
@@ -52,15 +53,19 @@ parse() {
       flush()
       print "hosts\t" hosts
       print "mode\t" mode
+      print "also\t" also
       for (i = 1; i <= count; i++) { s = steps[i]; printf "step\t%s\t%s\t%s\n", s, tagof[s], textof[s] }
     }
   ' "$1"
 }
 
-# Bold labels in WRITE steps, plus the fixed deny words, one per line.
+# Fixed deny words, the script's "Also guarded:" labels and bold labels in WRITE steps, one per line.
 guarded_labels() {
   { printf '%s\n' "$DENY_WORDS" | tr '|' '\n'
-    awk -F'\t' '$1=="step" && $3=="WRITE" { t=$4; while (match(t, /\*\*[^*]+\*\*/)) { print substr(t, RSTART+2, RLENGTH-4); t=substr(t, RSTART+RLENGTH) } }' <<<"$1"
+    awk -F'\t' '$1=="also" { n=split($2, a, ","); for (i=1; i<=n; i++) { gsub(/^[ \t]+|[ \t]+$/, "", a[i]); if (a[i] != "") print a[i] } }' <<<"$1"
+    # Only the part before "Expected:" names the control pressed; screens named in the expected
+    # result are not guarded.
+    awk -F'\t' '$1=="step" && $3=="WRITE" { t=$4; e=index(t, "Expected:"); if (e) t=substr(t, 1, e-1); while (match(t, /\*\*[^*]+\*\*/)) { print substr(t, RSTART+2, RLENGTH-4); t=substr(t, RSTART+RLENGTH) } }' <<<"$1"
   } | awk 'NF && !seen[tolower($0)]++'
 }
 
@@ -90,7 +95,7 @@ cmd_check() {
     if [[ "$tag" == "WRITE" || "$tag" == "CHECK" ]] && ! grep -q 'Expected:' <<<"$text"; then
       report_finding "step $n: a $tag step needs 'Expected:' with what should be seen"
     fi
-    if [[ "$tag" == "WRITE" ]] && ! grep -q '\*\*[^*]\{1,\}\*\*' <<<"$text"; then
+    if [[ "$tag" == "WRITE" ]] && ! grep -q '\*\*[^*]\{1,\}\*\*' <<<"${text%%Expected:*}"; then
       report_finding "step $n: a WRITE step must name the control it presses in bold"
     fi
     if [[ "$tag" == "READ" || "$tag" == "FILL" ]]; then
