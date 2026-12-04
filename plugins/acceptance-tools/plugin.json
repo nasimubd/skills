@@ -1,0 +1,8 @@
+{
+  "name": "acceptance-tools",
+  "description": "Run a written acceptance test in your real browser with Claude in Chrome: Claude fills and reads, you press every control that saves, a hook enforces it, and each step ends in a PASS/FAIL report with evidence.",
+  "author": {
+    "name": "nasimubd",
+    "url": "https://github.com/nasimubd"
+  }
+}

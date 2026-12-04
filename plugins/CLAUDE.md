@@ -37,6 +37,7 @@ node scripts/validate-plugins.mjs
 Each plugin's own CLAUDE.md is the source of truth for its invariants. Keep this list
 alphabetical and in step with `.claude-plugin/marketplace.json`.
 
+- [acceptance-tools](./acceptance-tools/CLAUDE.md): acceptance tests in the real browser, the person presses every control that saves, hook-enforced (quality)
 - [automation-scaffold](./automation-scaffold/CLAUDE.md): scaffold, release and verify automation repositories from production (devops)
 - [change-guardrails](./change-guardrails/CLAUDE.md): deterministic guardrails for shell commands, deny or ask with an audit log (enforcement)
 - [click-path-guides](./click-path-guides/CLAUDE.md): UI click-path guides linted against the app's own definition (documentation)

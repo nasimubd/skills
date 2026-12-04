@@ -1,0 +1,17 @@
+{
+  "description": "acceptance-tools write gate: while an acceptance run is active, deny Claude in Chrome clicks and fills that name a guarded control or lack a summary, Return or Enter, off-list hosts, page JavaScript and uploads. Escape (mode B only): ACCEPTANCE-WRITE-OK: <reason>. Fail-open.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__claude-in-chrome__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/write-gate.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

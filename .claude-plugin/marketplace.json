@@ -215,6 +215,27 @@
         "quant",
         "integrity"
       ]
+    },
+    {
+      "name": "acceptance-tools",
+      "description": "Run a written acceptance test in your real browser with Claude in Chrome: Claude fills and reads, you press every control that saves, a hook enforces it, and each step ends in a PASS/FAIL report with evidence.",
+      "version": "1.9.0",
+      "source": "./plugins/acceptance-tools",
+      "category": "quality",
+      "author": {
+        "name": "nasimubd",
+        "url": "https://github.com/nasimubd"
+      },
+      "keywords": [
+        "acceptance-testing",
+        "browser",
+        "claude-in-chrome",
+        "qa",
+        "write-gate",
+        "evidence",
+        "low-code",
+        "developer-productivity"
+      ]
     }
   ]
 }
