@@ -28,6 +28,7 @@ script() {
   cat >"$TMP/s.md" <<EOF
 Allowed hosts: make.powerapps.com, contoso.sharepoint.com
 Mode: $1
+Also guarded: Fee (\$) Review
 ## Steps
 1. [FILL] In **Client Name**, enter \`TEST - A\`.
 2. [WRITE] Press **Run Conflict Check**. Expected: the check starts.
@@ -46,6 +47,13 @@ expect deny "click without a summary" '{"tool_name":"mcp__claude-in-chrome__comp
 expect deny "click naming a WRITE control" "$(click "Presses the Run Conflict Check button")"
 expect deny "guarded match ignores case" "$(click "presses CONTINUE")"
 expect deny "click naming a fixed deny word" "$(click "Opens the Publish menu")"
+expect allow "a deny word inside another word is not a match" "$(click "Types the approved test name into Adverse Party Name")"
+expect allow "Submit inside Submitted is not a match" "$(click "Scrolls the Submitted panel")"
+expect deny "a guarded phrase with punctuation" "$(click "Presses Approve & Create in TimeSolv")"
+expect deny "a guarded word followed by more words" "$(click "Presses Continue Matter Intake")"
+expect deny "a guarded word at the end" "$(click "Presses Run Conflict Check")"
+expect deny "a label with regex characters matches literally" "$(click "Presses Fee (\$) Review")"
+expect allow "regex characters are not treated as a pattern" "$(click "Presses Fee  Review")"
 expect deny "mode A refuses the escape" "$(click "Presses Continue ACCEPTANCE-WRITE-OK: the person said go for step 3")"
 expect allow "screenshot needs nothing" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"screenshot","tabId":1}}'
 expect allow "typing with a summary" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"type","text":"TEST - A","tabId":1,"action_summary":"Types the client name"}}'
