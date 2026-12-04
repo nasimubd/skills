@@ -40,8 +40,8 @@ instructions.
 - A click, key press, typing or form fill with no action summary.
 - One whose summary names a guarded control: the WRITE steps' controls, plus Save, Publish,
   Delete, Remove, Share, Submit, Send, Settings and Approve.
-- Return or Enter, navigation to a host the script does not list, back and forward in
-  history, page JavaScript and uploads.
+- Return, Enter or Escape, navigation to a host the script does not list, back and forward
+  in history, page JavaScript and uploads.
 
 It judges the action summary and the host, not the pixel under the cursor, so the skill makes
 Claude find each control by its label first.

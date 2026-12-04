@@ -50,6 +50,8 @@ expect deny "mode A refuses the escape" "$(click "Presses Continue ACCEPTANCE-WR
 expect allow "screenshot needs nothing" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"screenshot","tabId":1}}'
 expect allow "typing with a summary" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"type","text":"TEST - A","tabId":1,"action_summary":"Types the client name"}}'
 expect deny "pressing Return" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"key","text":"Return","tabId":1,"action_summary":"Presses a key"}}'
+expect deny "pressing Escape" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"key","text":"Escape","tabId":1,"action_summary":"Closes the picker"}}'
+expect deny "pressing Esc in a sequence" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"key","text":"Tab Esc","tabId":1,"action_summary":"Moves on"}}'
 expect allow "pressing Tab" '{"tool_name":"mcp__claude-in-chrome__computer","tool_input":{"action":"key","text":"Tab","tabId":1,"action_summary":"Moves to the next field"}}'
 expect deny "form fill naming a guarded control" '{"tool_name":"mcp__claude-in-chrome__form_input","tool_input":{"ref":"r1","value":true,"tabId":1,"action_summary":"Ticks Submit"}}'
 expect allow "form fill of a field" '{"tool_name":"mcp__claude-in-chrome__form_input","tool_input":{"ref":"r1","value":"FL","tabId":1,"action_summary":"Sets State to FL"}}'

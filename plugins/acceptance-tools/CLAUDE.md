@@ -22,7 +22,8 @@
 - The 12-hour expiry exists because the hook applies to every session on the machine with the
   plugin enabled; a forgotten run must not block ordinary browsing for long.
 - Return and Enter are denied outright: in many forms they submit, and the summary of a key
-  press rarely says so.
+  press rarely says so. Escape is denied too: in the first live run (Power Apps Studio,
+  2026-12-04) it closed a picker and also left the preview for the editor.
 - The fixed deny words (Save, Publish, Delete, Remove, Share, Submit, Send, Settings, Approve)
   are guarded in every run, even when no step uses them.
 
