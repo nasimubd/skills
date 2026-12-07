@@ -7,15 +7,35 @@ Invariants and decisions that aren't obvious from reading the code.
 ## Decisions (2026-10-28, user-approved)
 
 - A plugin, not an MCP server: MCP tool schemas cost context on every turn.
-- Sending is **tier 1 only**: the chat opens in the Teams app, the message is on the
-  clipboard, and the user pastes it and presses Enter. The claude.ai Microsoft 365
-  connector cannot send (`Missing scope 'ChatMessage.Send'`, six attempts in October
-  2026), and the Azure CLI Graph token has
-  no `Chat.*` scopes. Graph and Power Automate sending stay documented, not built.
+- Sending was **tier 1 only** at first: the chat opens in the Teams app, the message is
+  on the clipboard, and the user pastes it and presses Enter. The claude.ai Microsoft 365
+  connector could not send then (`Missing scope 'ChatMessage.Send'`, six attempts in
+  October 2026), and the Azure CLI Graph token has no `Chat.*` scopes. Superseded on
+  2026-12-07, below.
 - Category `productivity`, the existing category for messaging plugins; no new
   category was added.
 - Every factual claim needs evidence the user can see (the user's rule, quoted in
   `references/evidence.md`).
+
+## Connector sending is the default (2026-12-07, user-approved)
+
+`get_granted_scopes` now lists `ChatMessage.Send` and `Chat.Create`, so **tier 2 is built
+and is the default**: `send` prepares the exact HTML body, Claude posts it with
+`teams_send_chat_message`, reads it back, and `sent` records the message id. Tier 1
+(`open`) stays as the backup. Power Automate (tier 3) stays documented, not built.
+Details and the connector's documented behaviour: `references/connector-send.md`.
+
+The same request set the drafting rules now in `references/style.md`: no hype, bullet
+points, bold on what needs highlighting, a clean message, a greeting only when the
+conversation calls for one, and a natural, polite, casual-professional tone. Hype is
+blocked with the existing `style ban` list, not new code (user's choice). The approved
+words: excited, thrilled, amazing, awesome, incredible, huge, massive, game-changer,
+seamless, seamlessly, robust, powerful, cutting-edge, world-class, best-in-class,
+revolutionary. `!` and emoji are not checked (also the user's choice).
+
+Reports are **linked from GitHub**: `report` finds whether the file is merged, in an open
+PR or not on GitHub, records the link as evidence when it is ready, and otherwise exits 3
+so the skill asks the user whether to open or merge the PR.
 
 ## One message command (2026-10-28, user decision)
 
@@ -34,23 +54,42 @@ whether the tenant allows self-consent is still unknown. Classify sign-in failur
 the AADSTS code, never by wording: a first version matched the word "consent" and
 misreported that decline as "admin approval needed".
 
-## The gate is in code, twice
+## The gate is in code, on both routes
 
-1. `teams-commander` (`bin/`, dispatching to `scripts/teams.sh`) stores a SHA-256 of the message when `verify` passes. `link` and
-   `open` refuse if the stored hash is missing, differs from the current message, or
-   any fact has gone unverified or stale since. Status is **derived** every time from
-   the evidence and the clock, never stored, so it cannot be set by hand.
-2. `hooks/evidence-gate.sh` denies any Bash command that launches a Teams chat link
+1. `teams-commander` (`bin/`, dispatching to `scripts/teams.sh`) stores a SHA-256 of the
+   message when `verify` passes. `send`, `link` and `open` refuse if the stored hash is
+   missing, differs from the current message, or any fact has gone unverified or stale
+   since. Status is **derived** every time from the evidence and the clock, never
+   stored, so it cannot be set by hand.
+2. `hooks/connector-gate.sh` (calling `teams.sh hook-pre`) denies every
+   `teams_send_chat_message` call whose body is not, byte for byte, one `send` prepared
+   from a draft that still passes the check above, to that contact's chat, once. It
+   prints nothing to allow, so the normal permission prompt still applies: it can refuse
+   a send, never approve one. Escape: `send --override "<reason>"`, kept in the ledger.
+3. `hooks/evidence-gate.sh` denies any Bash command that launches a Teams chat link
    (`open`, `osascript`, `xdg-open`, `webbrowser`) unless it carries
    `TEAMS-SEND-OK: <10+ char reason>`. The sanctioned path, `teams-commander open`, passes
    because the URL is built inside the script and never appears on the command line.
-   The hook fails open on bad input so it can never block all Bash use.
 
-Removing either one leaves the other bypassable: the hook alone does not check
-evidence, and the script alone can be skipped by building the URL by hand.
+Both hooks fail open on input they cannot read, so they can never block all Bash or
+connector use. Removing a hook leaves its route bypassable: the script alone can be
+skipped by calling the connector, or building the URL, by hand.
 
 ## Things that look wrong but are deliberate
 
+- **The send fingerprint is of the HTML, not the message.** The hook only sees the tool
+  call's `body`, so that is what must match. `render_html` is deterministic and writes
+  no trailing newline; changing it changes every fingerprint, which is fine because
+  `send` re-renders each time.
+- **A used send survives an edit.** `unprepare` clears a prepared send on any change,
+  except one already passed to Teams (`used_at`): that record is what stops a draft
+  going out twice. Preparing it again needs `send --retry`, after reading the chat.
+- **`verify` refuses any document name without a link** (`report.md`, `notes.pdf`), not
+  only local paths. The recipient cannot open either. False positives are cheap: link the
+  file, or rephrase.
+- **No PostToolUse hook records the message id.** The shape of `tool_response` for
+  connector tools is not documented, so `sent` is an explicit step after the read-back;
+  the `used_at` check already blocks a second send without it.
 - **The link carries no `message=`; the clipboard is the only copy** (live tests,
   2026-10-28, `references/deep-link.md`). With the text in the link as well as on the
   clipboard the user got two copies; Teams also doubled link text on its own, ignored it
@@ -84,6 +123,8 @@ rule type only when a real correction needs it.
 
 ## Tests
 
-`tests/test-teams.sh` (drafting CLI, `open`/`pbcopy` stubbed) and
-`tests/test-evidence-gate.sh` (hook decisions). Both are auto-discovered by
+`tests/test-teams.sh` (drafting CLI, `open`/`pbcopy` stubbed),
+`tests/test-evidence-gate.sh` (Bash hook decisions) and `tests/test-connector-send.sh`
+(rendering, `send`/`sent`, the connector hook fed the JSON Claude Code sends, the link
+checks, and `report` against a stub `gh`). All are auto-discovered by
 `mise run test-marketplace-hook-regression-suite`.

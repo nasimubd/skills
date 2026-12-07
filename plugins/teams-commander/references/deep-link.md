@@ -34,7 +34,10 @@ the browser and opens the deep link directly in the Teams desktop client." Users
 the desktop client might not be able to open it. Do not prefix an `https://` link with
 `msteams:`; replace the scheme.
 
-## What teams-commander does
+## What teams-commander does (backup route)
+
+Since 2026-12-07 messages are sent through the Microsoft 365 connector
+([connector-send.md](./connector-send.md)); this link is the backup.
 
 `teams.sh open` opens `msteams://teams.microsoft.com/l/chat/0/0?users=...` (no `message=`)
 and puts the message on the clipboard once; the user pastes it with ⌘V and presses Enter.

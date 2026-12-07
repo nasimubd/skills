@@ -44,7 +44,7 @@ alphabetical and in step with `.claude-plugin/marketplace.json`.
 - [custom-statusline](./custom-statusline/CLAUDE.md): Claude Code status line and Codex footer (productivity)
 - [investigation-tools](./investigation-tools/CLAUDE.md): read-only triage briefs and blameless incident notes with evidence, scans and snapshots (devops)
 - [norn-agent](./norn-agent/CLAUDE.md): install and operate the Norn runtime (productivity)
-- [teams-commander](./teams-commander/CLAUDE.md): evidence-gated Teams messages, opened in the Teams app (productivity)
+- [teams-commander](./teams-commander/CLAUDE.md): evidence-gated Teams messages, sent through the Microsoft 365 connector (productivity)
 
 ## Structure
 

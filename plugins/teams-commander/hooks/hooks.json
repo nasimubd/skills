@@ -1,5 +1,5 @@
 {
-  "description": "teams-commander evidence gate: deny ad-hoc Teams chat deep links so every message goes through the evidence-checked teams.sh open. Escape: TEAMS-SEND-OK: <reason>. Fail-open.",
+  "description": "teams-commander evidence gates. Bash: deny ad-hoc Teams chat deep links so the backup route goes through teams.sh open (escape: TEAMS-SEND-OK: <reason>). Microsoft 365 connector: deny a Teams chat send unless the body is one teams.sh send prepared from a verified draft, to that contact's chat, once (escape: send --override <reason>). Both fail open.",
   "hooks": {
     "PreToolUse": [
       {
@@ -8,6 +8,16 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/evidence-gate.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude_ai_Microsoft_365__teams_send_chat_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/connector-gate.sh\"",
             "timeout": 10
           }
         ]
