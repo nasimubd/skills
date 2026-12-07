@@ -1,3 +1,27 @@
+# [1.11.0](https://github.com/nasimubd/skills/compare/v1.10.0...v1.11.0) (2026-12-07)
+
+
+### Features
+
+* **war-room:** add a war room for parallel Claude Code work ([34662d2](https://github.com/nasimubd/skills/commit/34662d29994738591f299f9db4ac70b163737aae))
+
+Turns iTerm2 into a war room for many parallel Claude Code sessions: one tab group per lane (go-live, support, in progress, backlog, low priority), a plain-English handoff for every item at the end of a shift, and one click to bring it all back after a weekend or a reboot.
+
+- close: facts from git and `claude agents --json`, plus a summary written
+  by Claude. Open, idle sessions in War Room tabs write their own, captured
+  by the Stop hook; the rest are summarised from a forked, unsaved copy with
+  no tools, MCP servers or hooks. The person's notes always win.
+- open: ensure-not-create through the iTerm2 Python API (tab groups), or
+  AppleScript (one window per lane) when the API is off. Tabs open in their
+  folder; only `war-room enter <id>` is typed, and the person presses Enter
+  to resume. Nothing is ever closed.
+- brief: one screen, "needs you first", wrapped to the window, in a
+  readable War Room profile (SF Mono 15).
+- An append-only journal ordered by position, not clock; hooks fail open;
+  setup and health skills; no [a-z] ranges in validation (bash 3.2).
+
+Verified live on macOS 15 with Claude Code 2.1.337 and iTerm2 3.7.9.
+
 # [1.10.0](https://github.com/nasimubd/skills/compare/v1.9.0...v1.10.0) (2026-12-07)
 
 
