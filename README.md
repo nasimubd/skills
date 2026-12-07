@@ -40,6 +40,7 @@ is stale.
 | [`norn-agent`](./plugins/norn-agent) | Install and operate Norn, a local-first runtime for routing natural-language tasks across tools, models, desktop automation, and approval gates. | `productivity` |
 | [`teams-commander`](./plugins/teams-commander) | Draft Microsoft Teams messages where every factual claim is backed by evidence you can see, then send them through the Microsoft 365 connector once you approve. | `productivity` |
 | [`typeless-migrate`](./plugins/typeless-migrate) | Safely archive Typeless history, recordings, settings, and dictionary-import data without copying account credentials. | `productivity` |
+| [`war-room`](./plugins/war-room) | Turn iTerm2 into a war room for parallel Claude Code work: one tab group per lane, a plain-English handoff for every item at the end of a shift, and one click to bring it all back. | `productivity` |
 
 The repository also includes a Codex-compatible package under
 [`codex-plugins/norn-agent`](./codex-plugins/norn-agent). Both integrations use

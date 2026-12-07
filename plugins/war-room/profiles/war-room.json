@@ -1,0 +1,27 @@
+{
+  "Profiles": [
+    {
+      "Name": "War Room",
+      "Guid": "war-room-profile-0001",
+      "Dynamic Profile Parent Name": "Default",
+      "Normal Font": "SFMono-Regular 15",
+      "Non Ascii Font": "SFMono-Regular 15",
+      "Use Non-ASCII Font": false,
+      "Use Bold Font": true,
+      "Vertical Spacing": 1.25,
+      "Horizontal Spacing": 1.0,
+      "Columns": 104,
+      "Rows": 36,
+      "Allow Title Setting": false,
+      "Scrollback Lines": 5000,
+      "Background Color": {"Red Component": 0.980, "Green Component": 0.976, "Blue Component": 0.965, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Foreground Color": {"Red Component": 0.114, "Green Component": 0.114, "Blue Component": 0.122, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Bold Color": {"Red Component": 0.067, "Green Component": 0.067, "Blue Component": 0.075, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Cursor Color": {"Red Component": 0.114, "Green Component": 0.114, "Blue Component": 0.122, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Cursor Text Color": {"Red Component": 0.980, "Green Component": 0.976, "Blue Component": 0.965, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Selection Color": {"Red Component": 0.780, "Green Component": 0.860, "Blue Component": 0.960, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Selected Text Color": {"Red Component": 0.067, "Green Component": 0.067, "Blue Component": 0.075, "Alpha Component": 1, "Color Space": "sRGB"},
+      "Tags": ["war-room"]
+    }
+  ]
+}

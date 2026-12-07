@@ -237,6 +237,27 @@
         "low-code",
         "developer-productivity"
       ]
+    },
+    {
+      "name": "war-room",
+      "description": "Turn iTerm2 into a war room for parallel Claude Code work: one tab group per lane, a plain-English handoff for every item at the end of a shift, and one click to bring it all back.",
+      "version": "1.10.0",
+      "source": "./plugins/war-room",
+      "category": "productivity",
+      "author": {
+        "name": "nasimubd",
+        "url": "https://github.com/nasimubd"
+      },
+      "keywords": [
+        "iterm2",
+        "tab-groups",
+        "shift-handoff",
+        "session-resume",
+        "claude-code-sessions",
+        "worktrees",
+        "work-in-progress",
+        "developer-productivity"
+      ]
     }
   ]
 }
