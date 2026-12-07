@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Fake osascript simulating iTerm2 for the one-window-per-lane fallback. Records every
+# argument exactly. State lines: <windowId><TAB><tag>. FAKE_OSA_FAIL_TAG makes one tab fail.
+shift   # the AppleScript file
+op=${1:-}
+{ printf 'osascript'; for a in "$@"; do printf ' [%s]' "$a"; done; printf '\n'; } >>"$FAKE_LOG"
+next_window() { n=$(cat "$FAKE_ITERM_STATE.n" 2>/dev/null || echo 1000); n=$((n + 1)); echo "$n" >"$FAKE_ITERM_STATE.n"; echo "$n"; }
+case $op in
+  version) echo "3.7.9" ;;
+  list) cat "$FAKE_ITERM_STATE" ;;
+  new-window)
+    if [ -n "${FAKE_OSA_FAIL_TAG:-}" ] && [ "$2" = "$FAKE_OSA_FAIL_TAG" ]; then exit 1; fi
+    w=$(next_window); printf '%s\t%s\n' "$w" "$2" >>"$FAKE_ITERM_STATE"; echo "$w" ;;
+  new-tab)
+    if [ -n "${FAKE_OSA_FAIL_TAG:-}" ] && [ "$3" = "$FAKE_OSA_FAIL_TAG" ]; then exit 1; fi
+    printf '%s\t%s\n' "$2" "$3" >>"$FAKE_ITERM_STATE"; echo ok ;;
+  *) exit 2 ;;
+esac

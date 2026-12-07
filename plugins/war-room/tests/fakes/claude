@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Fake claude CLI: records its arguments, serves fixtures. -p prints a 2.1.x-style array
+# with the summary in the last "result" unless FAKE_CLAUDE_P_OUT names another file.
+printf 'claude %s\n' "$*" >>"${FAKE_LOG:-/dev/null}"
+case "$*" in
+  "--version") echo "9.9.9 (Fake Claude)" ;;
+  "agents --json --all")
+    [ "${FAKE_CLAUDE_FAIL:-0}" = 1 ] && exit 1
+    cat "${FAKE_CLAUDE_JSON:-/dev/null}" ;;
+  -p\ *)
+    [ "${FAKE_CLAUDE_P_FAIL:-0}" = 1 ] && exit 1
+    if [ -n "${FAKE_CLAUDE_P_OUT:-}" ]; then cat "$FAKE_CLAUDE_P_OUT"; exit 0; fi
+    echo '[{"type":"system","subtype":"init"},{"type":"assistant"},{"type":"result","subtype":"success","structured_output":{"summary":"We are fixing rounding on invoices. A failing test shows the one-cent error. The fix is not written yet.","next_step":"Round once on the invoice total","waiting_on":"","risk":"Old invoices may change if re-rendered"}}]' ;;
+  *) echo "fake claude: unexpected args: $*" >&2; exit 64 ;;
+esac

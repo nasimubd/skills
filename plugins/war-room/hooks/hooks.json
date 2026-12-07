@@ -1,0 +1,27 @@
+{
+  "description": "war-room: SessionStart links the conversation to the work item in its folder and adds that item's handoff as context, labelled as notes; Stop stores a session's handoff reply, only when war-room close asked for one. Neither hook ever blocks: both fail open and always exit 0, so no escape marker is needed.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/stop.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

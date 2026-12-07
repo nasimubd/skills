@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Fake Python for the iTerm2 tab-group backend. Records what the Bash side sends:
+#   -I iterm-groups.py LAYOUT [--dry-run]  copies the layout to $FAKE_LOG.layout, reports every tab created
+#   -I iterm-tabs.py list                  serves $FAKE_TABS
+#   -I iterm-tabs.py send TAG FILE         records the text; with FAKE_REPLY set, answers like a
+#                                          Claude session would, through the real Stop hook
+#   -c 'import iterm2'                     succeeds
+printf 'python %s\n' "$*" >>"$FAKE_LOG"
+[ "${1:-}" = -I ] && shift
+case ${1:-} in
+  -c) exit 0 ;;
+  */iterm-groups.py)
+    cp "$2" "$FAKE_LOG.layout"
+    jq -c --arg dry "${3:-}" '{dry_run:($dry == "--dry-run"), window:"w1", created_window:true,
+      tabs:[.lanes[].items[] | {tag, action:(if $dry == "--dry-run" then "would create" else "created" end)}],
+      groups:[.lanes[] | select(.items | length > 0) | {lane, label, action:"created", tabs:(.items | length), collapsed}], errors:[]}' "$2" ;;
+  */iterm-tabs.py)
+    case ${2:-} in
+      list) cat "$FAKE_TABS" ;;
+      send)
+        printf 'sent to %s: %s\n' "$3" "$(cat "$4")" >>"$FAKE_LOG"
+        if [ -n "${FAKE_REPLY:-}" ]; then
+          sid=$(jq -r '.session' "$WAR_ROOM_STATE_DIR/pending/$3.json")
+          jq -cn --arg s "$sid" --arg m "$FAKE_REPLY" '{session_id:$s, cwd:"/nowhere", last_assistant_message:$m}' \
+            | bash "$(dirname "$0")/../../hooks/stop.sh"
+        fi
+        echo '{"ok": true}' ;;
+      *) echo '{"error":"unknown op"}' ;;
+    esac ;;
+  *) exit 2 ;;
+esac
