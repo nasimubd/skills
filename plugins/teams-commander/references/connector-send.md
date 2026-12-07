@@ -80,3 +80,19 @@ normal permission flow. The hook only ever denies; it never approves a send.
 
 The hook matches the tool by its full name. If the connector is renamed, change the
 matcher in `hooks/hooks.json` and `SEND_TOOL` in `scripts/teams.sh` together.
+
+## Live checks (2026-12-07)
+
+| Check | Result |
+|---|---|
+| Claude Code runs the hook on the connector tool | A headless session (`claude -p --plugin-dir plugins/teams-commander`, Claude Code 2.1.337) called `teams_send_chat_message` with an unprepared body to `48:notes`. The call returned `PreToolUse:mcp__claude_ai_Microsoft_365__teams_send_chat_message hook error: Blocked by teams-commander: this message is not a prepared, evidence-checked draft, ...`, not "Message posted". |
+| A prepared send passes and posts | `send` → gate printed nothing and set `used_at` → the connector returned `Message posted to chat.` with id `1796656208557` in `48:notes`. |
+| Formatting survives | `read_resource` on the returned URI showed `<p>`, `<ul><li>`, `<strong>`, `<a href>` and `<ol><li>` exactly as sent; Teams only added newlines between blocks. `<br>` (two lines in one paragraph) was not part of this test. |
+| No second send | After `sent`, the gate denied the same body ("already sent") and `send --retry` exited 3. |
+
+- `48:notes` works as the user's own notes chat even though `teams_list_chats` does not
+  list it. A `oneOnOne` chat whose only listed member is the user is **not** necessarily
+  a self-chat: one such chat here had a second account's id in its chat id. Use
+  `48:notes` for test sends.
+- `chat_message_search` did not return the message sent to `48:notes` minutes later, so
+  it cannot confirm what is or is not in that chat; read messages by their URI instead.
