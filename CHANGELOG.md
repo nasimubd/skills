@@ -1,3 +1,33 @@
+# [1.10.0](https://github.com/nasimubd/skills/compare/v1.9.0...v1.10.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **acceptance-tools:** apply the lessons of the first live run ([b1a3192](https://github.com/nasimubd/skills/commit/b1a31925c92534867a9c207532c5748e630fd1a4))
+
+The first run against Power Apps Studio showed four gaps. Escape closed a picker and also left the preview for the editor, so the hook now denies Escape like Return and Enter. A button whose text is a formula showed a label the script did not guard ("Flag Conflict"), so the run skill now lists every label such a button can show. A real attorney got a test email, so the skill now checks who each WRITE step notifies before the run. And find cannot read inside a canvas frame, and typing collapses a classic combo box, so both are in Troubleshooting.
+
+
+### Features
+
+* **acceptance-tools:** guard extra controls and only pressed ones ([283e51d](https://github.com/nasimubd/skills/commit/283e51d190c74cd0603b535dfa04746accb1a709))
+
+The first real script showed two gaps. A Back button can delete a saved record without any step pressing it, so a script can now list such controls in an "Also guarded:" line. And bold screen names in a WRITE step's expected result were being guarded too, which blocked reading them; only the text before "Expected:" names the control pressed.
+* **acceptance-tools:** run acceptance tests with a write gate ([4460cfd](https://github.com/nasimubd/skills/commit/4460cfdff3710a4ebaa3ee219a8e36547ed2706c))
+
+Testing a change in a production app has to happen in the real app, signed in as the person. An assistant clicking through it is fast, but one wrong click can save, send or publish something.
+
+acceptance-tools splits the work: Claude fills fields and reads every screen through Claude in Chrome, and the person presses each control that saves (tier 1, mode A). A PreToolUse hook enforces the split while a run is active: it denies clicks and fills that name a guarded control or lack a summary, Return or Enter, hosts the script does not list, page JavaScript and uploads. Mode B lets Claude press a WRITE control only after the person's go, with a written-reason marker.
+
+The command checks a tagged test script, arms and disarms the gate, logs what each step showed and writes a PASS/FAIL report that counts a run as passed only when every CHECK step was logged with evidence.
+* **teams-commander:** send through the Microsoft 365 connector ([2619b5d](https://github.com/nasimubd/skills/commit/2619b5d60818818a4981b6c56ee47f9dac1e016f))
+
+The connector now grants ChatMessage.Send, so a message no longer has to be pasted and sent by hand. `send` renders the verified message as Teams HTML and records its SHA-256; a PreToolUse hook on teams_send_chat_message denies any body, chat or repeat that `send` did not prepare from a draft whose evidence is still current. `sent` records the Teams message id after the read-back. The clipboard route (`open`) stays as the backup.
+
+Reports go in as GitHub links: `report` checks whether the file is merged or in an open PR and records the link as evidence; otherwise the skill asks the user whether to open or merge the PR. `verify` refuses local paths, file names without a link, and GitHub links without evidence.
+
+The style guide and templates drop the fixed greeting: a greeting only when the conversation calls for one, bullet points, bold on what needs checking, no hype, and a polite, casual, professional tone.
+
 # [1.9.0](https://github.com/nasimubd/skills/compare/v1.8.0...v1.9.0) (2026-11-21)
 
 
