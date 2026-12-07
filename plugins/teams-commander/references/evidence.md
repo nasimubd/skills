@@ -19,6 +19,7 @@ recipient could check again.
 | `power-automate-run` | flow id + run id | action status / output | how to open it |
 | `teams-message` | chat, message id, time (UTC) | the sentence quoted | the chat and time |
 | `asana-task` | task gid | the field or comment quoted | the task URL |
+| `github` | the link exactly as it appears in the message | repository, ref, path and blob, or PR number and state (`teams-commander report` records this) | `gh api repos/<o>/<r>/contents/<path>?ref=<ref> --jq .sha` or `gh pr view <n>` |
 | `web` | the URL | the quoted passage | the URL and the date read |
 | `user` | "user, <time>" | the user's words | ask the user |
 
@@ -38,6 +39,10 @@ recipient could check again.
   *stale* and blocks sending until refreshed.
 - **opinion**: allowed without evidence, worded as a recommendation in the message.
 - **question**: allowed without evidence.
+
+Every GitHub link in the message needs a verified `github` claim whose source is that
+exact link; `verify` refuses the message otherwise. A local path or a file named without
+a link is refused too: the recipient cannot open it.
 
 ## Hygiene
 

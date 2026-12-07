@@ -38,7 +38,7 @@ is stale.
 | [`investigation-tools`](./plugins/investigation-tools) | Read-only triage briefs and blameless incident notes whose claims carry evidence: scans fetched content for planted instructions, keeps secrets out of what is saved, and takes verifiable snapshots before any change. | `devops` |
 | [`quant-integrity-auditor`](./plugins/quant-integrity-auditor) | Issue-first quantitative trading integrity auditor with reproducible evidence and guarded GitHub reporting. | `trading` |
 | [`norn-agent`](./plugins/norn-agent) | Install and operate Norn, a local-first runtime for routing natural-language tasks across tools, models, desktop automation, and approval gates. | `productivity` |
-| [`teams-commander`](./plugins/teams-commander) | Draft Microsoft Teams messages where every factual claim is backed by evidence you can see, then open the chat in the Teams app with the message on your clipboard. | `productivity` |
+| [`teams-commander`](./plugins/teams-commander) | Draft Microsoft Teams messages where every factual claim is backed by evidence you can see, then send them through the Microsoft 365 connector once you approve. | `productivity` |
 | [`typeless-migrate`](./plugins/typeless-migrate) | Safely archive Typeless history, recordings, settings, and dictionary-import data without copying account credentials. | `productivity` |
 
 The repository also includes a Codex-compatible package under

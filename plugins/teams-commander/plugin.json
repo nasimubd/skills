@@ -1,6 +1,6 @@
 {
   "name": "teams-commander",
-  "description": "Draft Microsoft Teams messages where every factual claim is backed by evidence you can see, then open the chat in the Teams app with the message on your clipboard.",
+  "description": "Draft Microsoft Teams messages where every factual claim is backed by evidence you can see, then send them through the Microsoft 365 connector once you approve.",
   "author": {
     "name": "nasimubd",
     "url": "https://github.com/nasimubd"

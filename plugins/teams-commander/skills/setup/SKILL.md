@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Use when the user wants to set up teams-commander or add, change or list Teams contacts, the tenant id or message style. Writes only local files. TRIGGERS - teams contacts, teams style
+description: Use when the user wants to set up teams-commander or add, change or list Teams contacts, their chat ids, or message style. Writes only local files. TRIGGERS - teams contacts, teams style
 allowed-tools: Bash, Read
 argument-hint: [alias email]
 ---
@@ -40,9 +40,23 @@ or more people.
 teams-commander contact add ops a@example.com,b@example.com --topic "Ops review"
 ```
 
+### Find the chat id (needed to send through the connector)
+
+`send` posts to an existing Teams chat, so each contact needs its chat id. Find it
+read-only with the Microsoft 365 connector's `teams_list_chats`: the 1:1 chat whose
+members are the user and this person (`19:...@unq.gbl.spaces`), or the group chat
+(`19:...@thread.v2`). The user's own notes chat is `48:notes`, useful for a test send.
+
+```bash
+teams-commander contact chat jona "19:...@unq.gbl.spaces"
+```
+
+If no chat with the person exists yet, ask the user before creating one with
+`teams_create_chat`: creating a chat is visible to the other person.
+
 ### Optional: tenant id
 
-Only needed if links land in the wrong organisation.
+Only needed if backup-route links land in the wrong organisation.
 
 ```bash
 teams-commander contact tenant <tenant-guid>
@@ -52,7 +66,8 @@ teams-commander contact tenant <tenant-guid>
 
 Personal style rules are stored in `~/.config/teams-commander/style.json` (this machine
 only, never committed) and enforced by `verify`: a message that breaks them cannot be
-opened. Set one when the user corrects a draft, not before.
+sent. Set one when the user corrects a draft, not before. Hype words are banned the same
+way (the list the user approved on 2026-12-07 is in the plugin's CLAUDE.md).
 
 ```bash
 teams-commander style show                                   # current settings
@@ -71,6 +86,7 @@ Finish with the `health` skill.
 |---|---|---|
 | `not an email/UPN` | Typo or display name given | Use the address exactly as in the directory |
 | `alias must be lowercase` | Capitals or spaces | Use `jona`, `alex`, `ops-review` |
+| `contact chat` usage error | Not a chat id | Copy the `id` from `teams_list_chats` (`19:...` or `48:notes`) |
 | `verify` refuses with `style:` lines | A style rule matched the message | Fix the message, or change the rule with `style unban` / `style bold allow` |
 
 ## Post-Execution Reflection
